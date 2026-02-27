@@ -1,0 +1,297 @@
+﻿@model List<ResultReviewDto>
+@{
+    var summary = ViewBag.ReviewSummary as ReviewSummaryDto;
+    double overallPercent = summary != null ? (summary.OverallAverage / 5.0) * 100 : 0;
+}
+<style>
+    .ai-summary-box {
+        border: 1.5px solid #3a9c3f;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 24px;
+    }
+
+    .ai-summary-header {
+        background: #e8f5e9;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #2d7a31;
+    }
+
+    .ai-badge {
+        background: #3a9c3f;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 20px;
+        letter-spacing: .5px;
+    }
+
+    .ai-summary-body {
+        padding: 16px 18px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: #333;
+    }
+
+    .empty-star {
+        color: #e4e4e4 !important;
+    }
+
+</style>
+<div class="tab-pane fade" id="pills-reviews" role="tabpanel"
+     aria-labelledby="pills-reviews-tab" tabindex="0">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="review-content-tour">
+                
+
+
+
+
+                <div class="custom-review mb-80">
+                    <h4 class="title-review mb-37">@T["Tour_Comments"]</h4>
+                    <div class="flex card-list">
+                        <div class="card-review">
+                            <div class="percent">
+                                <svg>
+                                    <circle cx="105" cy="105" r="100"></circle>
+                                    <circle cx="105" cy="105" r="100"
+                                            style="--percent: @overallPercent.ToString("F0")"></circle>
+                                </svg>
+                                <div class="number center">
+                                    <span>@T["Review_AverageScore"]</span>
+                                    <h5 class="number-reating">@(summary?.OverallAverage.ToString("F1") ?? "0.0")</h5>
+                                    <span>5 @T["Review_Over"]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (summary != null)
+                        {
+                            <div class="review-list">
+                                <!-- Konfor -->
+                                <div class="review-list-item mb-40">
+                                    <span class="comfort">@T["Review_Comfort"]</span>
+                                    <div class="flex-two">
+                                        <span class="reating">@T["Review_Score"] @summary.KonforAverage.ToString("F1")</span>
+                                        <div class="start">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="icon-Star @(i <= Math.Round(summary.KonforAverage) ? "" : "empty-star")"></i>
+                                            }
+                                            <span>@summary.KonforAverage.ToString("F1")</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: @((summary.KonforAverage / 5.0 * 100).ToString("F0"))%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Temizlik -->
+                                <div class="review-list-item mb-40">
+                                    <span class="comfort">@T["Review_Cleanliness"]</span>
+                                    <div class="flex-two">
+                                        <span class="reating">@T["Review_Score"] @summary.TemizlikAverage.ToString("F1")</span>
+                                        <div class="start">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="icon-Star @(i <= Math.Round(summary.TemizlikAverage) ? "" : "empty-star")"></i>
+                                            }
+                                            <span>@summary.TemizlikAverage.ToString("F1")</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: @((summary.TemizlikAverage / 5.0 * 100).ToString("F0"))%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Konum -->
+                                <div class="review-list-item mb-40">
+                                    <span class="comfort">@T["Review_Location"]</span>
+                                    <div class="flex-two">
+                                        <span class="reating">@T["Review_Score"] @summary.KonumAverage.ToString("F1")</span>
+                                        <div class="start">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="icon-Star @(i <= Math.Round(summary.KonumAverage) ? "" : "empty-star")"></i>
+                                            }
+                                            <span>@summary.KonumAverage.ToString("F1")</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: @((summary.KonumAverage / 5.0 * 100).ToString("F0"))%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Fiyat/Performans -->
+                                <div class="review-list-item mb-40">
+                                    <span class="comfort">@T["Review_ValueForMoney"]</span>
+                                    <div class="flex-two">
+                                        <span class="reating">@T["Review_Score"] @summary.FiyatPerformansAverage.ToString("F1")</span>
+                                        <div class="start">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="icon-Star @(i <= Math.Round(summary.FiyatPerformansAverage) ? "" : "empty-star")"></i>
+                                            }
+                                            <span>@summary.FiyatPerformansAverage.ToString("F1")</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: @((summary.FiyatPerformansAverage / 5.0 * 100).ToString("F0"))%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- AI Özet Kutusu -->
+                    @if (summary != null && !string.IsNullOrEmpty(summary.AiSummary))
+                    {
+                        <div class="ai-summary-box mt-30">
+                            <div class="ai-summary-header">
+                                <span class="ai-badge">AI</span>
+                                @T["Review_Summary"]
+                            </div>
+                            <div class="ai-summary-body">
+                                <p>@summary.AiSummary</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+
+                <div class="client-review mb-80">
+                    <div class="flex-two mb-50 inner-header">
+                        <h4 class="title-review">@T["Tour_Comments"]</h4>
+                        <div class="client-review flex">
+                            <span>@ViewBag.count @T["Tour_Comment"]</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="client-review-list">
+                        @if (Model == null || !Model.Any())
+                        {
+                            <div class="text-center py-5">
+                                <i class="icon-Star" style="font-size:32px; color:#e4e4e4;"></i>
+                                <p class="mt-3" style="color:#999; font-size:15px;">@T["Review_NoReview"]</p>
+                                <p style="color:#bbb; font-size:13px;">@T["Review_BeFirst"]</p>
+                            </div>
+                        }
+                        else
+                        {
+                            @foreach (var x in Model)
+                            {
+                                <div class="client-review-item flex">
+                                    <div class="avata">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
+                                             alt="image">
+                                    </div>
+                                    <div class="content">
+                                        <span class="name">@x.NameSurname</span>
+                                        <p class="des">
+                                            @x.Detail
+                                        </p>
+                                        <div class="start">
+                                            @if (x.Score == 5)
+                                            {
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <span>5.0</span>
+                                            }
+                                            else if (x.Score == 4)
+                                            {
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <span>4.0</span>
+                                            }
+                                            else if (x.Score == 3)
+                                            {
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <span>3.0</span>
+                                            }
+                                            else if (x.Score == 2)
+                                            {
+                                                <i class=" icon-Star"></i>
+                                                <i class=" icon-Star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <span>2.0</span>
+                                            }
+                                            else if (x.Score == 1)
+                                            {
+                                                <i class=" icon-Star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <i class="icon-Star empty-star"></i>
+                                                <span>1.0</span>
+                                            }
+                                        </div>
+                                        <span class="date">@x.ReviewDate.ToString("dd MMM yyyy")</span>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        }
+                    </div>
+
+
+                </div>
+                @await Component.InvokeAsync("_TourDetailAddCommentComponentPartial", new { id = ViewBag.id })
+                
+
+            </div>
+
+        </div>
+        <div class="col-lg-4">
+            <div class="side-bar-right">
+                @*Güvenilir hizmet*@
+                <div class="sidebar-widget">
+                    <h6 class="block-heading">@T["Feature_SecureReservation"]</h6>
+                    <ul class="category-confidence">
+                        <li class="flex-three">
+                            <i class="icon-customer-service-1"></i>
+                            <span>@T["Feature_Support247"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-Vector-6"></i>
+                            <span>@T["Feature_SelectedTours"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-insurance-1"></i>
+                            <span>@T["Feature_FreeInsurance"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-price-tag-1-1"></i>
+                            <span>@T["Feature_BestPrice"]</span>
+                        </li>
+                    </ul>
+                </div>
+                @*son bloglar*@
+                @await Component.InvokeAsync("_TourDetailLast3TourComponentPartial")
+            </div>
+        </div>
+    </div>
+
+</div>

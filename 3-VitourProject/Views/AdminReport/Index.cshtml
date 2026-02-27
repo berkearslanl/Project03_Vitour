@@ -1,0 +1,252 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_TourLayout.cshtml";
+}
+
+
+@section Styles {
+    <style>
+        .page-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            margin: 0;
+        }
+
+        .report-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow .2s, transform .18s;
+            height: 100%;
+        }
+
+            .report-card:hover {
+                box-shadow: var(--shadow-md);
+                transform: translateY(-2px);
+            }
+
+        .report-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .ri-green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .ri-blue {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .ri-yellow {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .report-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .report-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .report-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-excel {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            background: #dcfce7;
+            color: #15803d;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .15s, transform .12s;
+            text-decoration: none;
+        }
+
+            .btn-excel:hover {
+                background: #bbf7d0;
+                color: #15803d;
+                transform: translateY(-1px);
+            }
+
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .15s, transform .12s;
+            text-decoration: none;
+        }
+
+            .btn-pdf:hover {
+                background: #fecaca;
+                color: #991b1b;
+                transform: translateY(-1px);
+            }
+
+        .report-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 32px 0;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1px solid #86efac;
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+            .info-banner i {
+                font-size: 24px;
+                color: #15803d;
+                flex-shrink: 0;
+            }
+
+            .info-banner p {
+                margin: 0;
+                font-size: 13.5px;
+                color: #15803d;
+                line-height: 1.6;
+            }
+    </style>
+}
+
+<!-- HEADER -->
+<div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-4">
+    <div>
+        <p class="page-eyebrow">Yönetim Paneli</p>
+        <h1 class="page-title">Raporlar</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mt-1">
+                <li class="breadcrumb-item"><a href="/Admin/Index" class="text-muted">Admin</a></li>
+                <li class="breadcrumb-item active text-muted">Raporlar</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Bilgi Banner -->
+<div class="info-banner">
+    <i class="bi bi-info-circle-fill"></i>
+    <p>
+        Aşağıdaki raporları <strong>Excel (.xlsx)</strong> veya <strong>PDF</strong> formatında indirebilirsiniz.
+        Raporlar anlık verilerden oluşturulur.
+    </p>
+</div>
+
+<!-- Rapor Kartları -->
+<div class="row g-4">
+
+    <!-- Rezervasyon Listesi -->
+    <div class="col-md-6 col-lg-4">
+        <div class="report-card">
+            <div class="report-icon ri-green">
+                <i class="bi bi-calendar2-check-fill"></i>
+            </div>
+            <div class="report-title">Rezervasyon Listesi</div>
+            <div class="report-desc">
+                Tüm rezervasyonları müşteri bilgileri, tur adı, kişi sayısı,
+                toplam fiyat ve rezervasyon kodu ile birlikte listeler.
+            </div>
+            <div class="report-btns">
+                <a href="/AdminReport/ReservationExcel" class="btn-excel">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Excel İndir
+                </a>
+                <a href="/AdminReport/ReservationPdf" class="btn-pdf">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> PDF İndir
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tur Listesi -->
+    <div class="col-md-6 col-lg-4">
+        <div class="report-card">
+            <div class="report-icon ri-blue">
+                <i class="bi bi-map-fill"></i>
+            </div>
+            <div class="report-title">Tur Listesi</div>
+            <div class="report-desc">
+                Sistemdeki tüm turları gün sayısı, kapasite, fiyat,
+                durum ve etiket bilgileriyle birlikte listeler.
+            </div>
+            <div class="report-btns">
+                <a href="/AdminReport/TourExcel" class="btn-excel">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Excel İndir
+                </a>
+                <a href="/AdminReport/TourPdf" class="btn-pdf">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> PDF İndir
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gelir Özeti -->
+    <div class="col-md-6 col-lg-4">
+        <div class="report-card">
+            <div class="report-icon ri-yellow">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+            <div class="report-title">Gelir Özeti</div>
+            <div class="report-desc">
+                Toplam gelir, rezervasyon sayısı ve tura göre
+                gelir dağılımını özet ve detaylı tablolarla gösterir.
+            </div>
+            <div class="report-btns">
+                <a href="/AdminReport/RevenueExcel" class="btn-excel">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Excel İndir
+                </a>
+                <a href="/AdminReport/RevenuePdf" class="btn-pdf">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> PDF İndir
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

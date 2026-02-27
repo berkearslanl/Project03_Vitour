@@ -1,0 +1,661 @@
+﻿@using _3_VitourProject.Dtos.DashboardDtos
+@model DashboardDto
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_TourLayout.cshtml";
+}
+
+
+
+
+@section Styles {
+    <style>
+        .page-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            margin: 0;
+            font-family: 'Playfair Display',serif;
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        /* ── Stat Cards ── */
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow .2s,transform .18s;
+        }
+
+            .stat-card:hover {
+                box-shadow: var(--shadow-md);
+                transform: translateY(-2px);
+            }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .si-blue {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .si-green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .si-yellow {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .si-purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .si-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .si-teal {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display',serif;
+            font-size: 28px;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 3px;
+        }
+
+        .stat-lbl {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .stat-sub {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* ── Section Title ── */
+        .section-title {
+            font-family: 'Playfair Display',serif;
+            font-size: 17px;
+            color: var(--navy);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .section-title i {
+                font-size: 16px;
+                color: var(--accent);
+            }
+
+        /* ── Card Wrapper ── */
+        .dash-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .dash-card-body {
+            padding: 20px 24px;
+        }
+
+        /* ── Top Tours ── */
+        .top-tour-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .top-tour-item:last-child {
+                border-bottom: none;
+            }
+
+        .top-tour-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #e2e8f0;
+        }
+
+        .top-tour-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .top-tour-rank.gold {
+                background: #f59e0b;
+            }
+
+            .top-tour-rank.silver {
+                background: #94a3b8;
+            }
+
+            .top-tour-rank.bronze {
+                background: #b45309;
+            }
+
+        .top-tour-title {
+            font-weight: 600;
+            font-size: 13.5px;
+            color: var(--navy);
+            display: block;
+            margin-bottom: 2px;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .top-tour-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .top-tour-revenue {
+            margin-left: auto;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .top-tour-revenue-num {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+            display: block;
+        }
+
+        .top-tour-revenue-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ── Capacity Bar ── */
+        .capacity-bar-wrap {
+            margin-top: 6px;
+        }
+
+        .capacity-bar-bg {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .capacity-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent);
+            transition: width .4s;
+        }
+
+        /* ── Last Reservations ── */
+        .res-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .res-item:last-child {
+                border-bottom: none;
+            }
+
+        .res-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,var(--accent),#6d28d9);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+
+        .res-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--navy);
+            display: block;
+        }
+
+        .res-tour {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            display: block;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .res-right {
+            margin-left: auto;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .res-price {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--navy);
+            display: block;
+        }
+
+        .res-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .res-code {
+            font-size: 10px;
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--text-muted);
+        }
+
+        /* ── Last Reviews ── */
+        .review-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .review-item:last-child {
+                border-bottom: none;
+            }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .review-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#f59e0b,#ef4444);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+
+        .review-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin-left: auto;
+        }
+
+            .review-stars i {
+                font-size: 12px;
+            }
+
+        .star-on {
+            color: #f59e0b;
+        }
+
+        .star-off {
+            color: #e2e8f0;
+        }
+
+        .review-text {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ── Quick Links ── */
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            text-decoration: none;
+            transition: all .15s;
+            color: var(--text-main);
+        }
+
+            .quick-link:hover {
+                background: var(--surface);
+                border-color: var(--accent);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow-sm);
+                color: var(--navy);
+            }
+
+        .quick-link-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .quick-link span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+}
+
+<!-- HEADER -->
+<div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-4">
+    <div>
+        <p class="page-eyebrow">Yönetim Paneli</p>
+        <h1 class="page-title">Dashboard</h1>
+        <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">
+            Hoş geldiniz! İşte projenizin genel durumu.
+        </p>
+    </div>
+    <div style="font-size:13px; color:var(--text-muted); align-self:center;">
+        <i class="bi bi-clock me-1"></i> @DateTime.Now.ToString("dd MMMM yyyy, HH:mm")
+    </div>
+</div>
+
+<!-- ── STAT CARDS ───────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2">
+        <div class="stat-card">
+            <div class="stat-icon si-blue"><i class="bi bi-map-fill"></i></div>
+            <div>
+                <div class="stat-num">@Model.TotalTours</div>
+                <div class="stat-lbl">Toplam Tur</div>
+                <div class="stat-sub">@Model.ActiveTours aktif</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat-card">
+            <div class="stat-icon si-green"><i class="bi bi-calendar2-check-fill"></i></div>
+            <div>
+                <div class="stat-num">@Model.TotalReservations</div>
+                <div class="stat-lbl">Rezervasyon</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon si-yellow"><i class="bi bi-currency-dollar"></i></div>
+            <div>
+                <div class="stat-num">$@Model.TotalRevenue.ToString("N0")</div>
+                <div class="stat-lbl">Toplam Gelir</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat-card">
+            <div class="stat-icon si-purple"><i class="bi bi-chat-left-text-fill"></i></div>
+            <div>
+                <div class="stat-num">@Model.TotalReviews</div>
+                <div class="stat-lbl">Yorum</div>
+                <div class="stat-sub">⭐ @Model.AverageScore ort.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon si-teal"><i class="bi bi-graph-up-arrow"></i></div>
+            <div>
+                <div class="stat-num">
+                    $@(Model.TotalReservations > 0
+                                        ? (Model.TotalRevenue / Model.TotalReservations).ToString("N0")
+                                        : "0")
+                </div>
+                <div class="stat-lbl">Ort. Rezervasyon Değeri</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── MAIN CONTENT ──────────────────────────────────────── -->
+<div class="row g-4">
+
+    <!-- Sol Kolon -->
+    <div class="col-lg-7">
+
+        <!-- En Çok Rezervasyon Alan Turlar -->
+        <div class="dash-card mb-4">
+            <div class="dash-card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="section-title mb-0">
+                        <i class="bi bi-trophy-fill"></i> En Çok Rezervasyon Alan Turlar
+                    </div>
+                    <a href="/AdminTour/TourList" style="font-size:12px; color:var(--accent);">Tümünü Gör →</a>
+                </div>
+
+                @if (!Model.TopTours.Any())
+                {
+                    <p style="text-align:center; color:var(--text-muted); padding:32px 0; font-size:14px;">Henüz rezervasyon yok.</p>
+                }
+                else
+                {
+                    @for (int i = 0; i < Model.TopTours.Count; i++)
+                    {
+                        var t = Model.TopTours[i];
+                        string rankClass = i == 0 ? "gold" : i == 1 ? "silver" : i == 2 ? "bronze" : "";
+                        int fillPct = t.Capacity > 0 ? (int)Math.Min((t.TotalPerson * 100.0 / t.Capacity), 100) : 0;
+
+                        <div class="top-tour-item">
+                            <div class="top-tour-rank @rankClass">@(i + 1)</div>
+                            @if (!string.IsNullOrEmpty(t.CoverImageUrl))
+                            {
+                                <img src="@t.CoverImageUrl" class="top-tour-img" alt="@t.Title"
+                                     onerror="this.style.display='none'" />
+                            }
+                            <div style="flex:1; min-width:0;">
+                                <span class="top-tour-title" title="@t.Title">@t.Title</span>
+                                <span class="top-tour-meta">@t.ReservationCount rezervasyon · @t.TotalPerson kişi</span>
+                                <div class="capacity-bar-wrap">
+                                    <div class="capacity-bar-bg">
+                                        <div class="capacity-bar-fill" style="width:@fillPct%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="top-tour-revenue">
+                                <span class="top-tour-revenue-num">$@t.TotalRevenue.ToString("N0")</span>
+                                <span class="top-tour-revenue-lbl">gelir</span>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Son Rezervasyonlar -->
+        <div class="dash-card">
+            <div class="dash-card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="section-title mb-0">
+                        <i class="bi bi-calendar2-check-fill"></i> Son Rezervasyonlar
+                    </div>
+                    <a href="/AdminReservation/ReservationList" style="font-size:12px; color:var(--accent);">Tümünü Gör →</a>
+                </div>
+
+                @if (!Model.LastReservations.Any())
+                {
+                    <p style="text-align:center; color:var(--text-muted); padding:32px 0; font-size:14px;">Henüz rezervasyon yok.</p>
+                }
+                else
+                {
+                    @foreach (var r in Model.LastReservations)
+                    {
+                        string initials = string.Join("", (r.NameSurname ?? "?")
+                        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                        .Take(2).Select(w => w[0]));
+                        <div class="res-item">
+                            <div class="res-avatar">@initials</div>
+                            <div style="min-width:0;">
+                                <span class="res-name">@r.NameSurname</span>
+                                <span class="res-tour">@r.TourName</span>
+                                <span class="res-code">@r.ReservationCode</span>
+                            </div>
+                            <div class="res-right">
+                                <span class="res-price">$@r.TotalPrice.ToString("N0")</span>
+                                <span class="res-date">@r.ReservationDate.ToString("dd MMM yyyy")</span>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sağ Kolon -->
+    <div class="col-lg-5">
+
+        <!-- Son Yorumlar -->
+        <div class="dash-card mb-4">
+            <div class="dash-card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="section-title mb-0">
+                        <i class="bi bi-chat-left-text-fill"></i> Son Yorumlar
+                    </div>
+                    <a href="/AdminComment/CommentList" style="font-size:12px; color:var(--accent);">Tümünü Gör →</a>
+                </div>
+
+                @if (!Model.LastReviews.Any())
+                {
+                    <p style="text-align:center; color:var(--text-muted); padding:32px 0; font-size:14px;">Henüz yorum yok.</p>
+                }
+                else
+                {
+                    @foreach (var rv in Model.LastReviews)
+                    {
+                        string initials = string.Join("", (rv.NameSurname ?? "?")
+                        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                        .Take(2).Select(w => w[0]));
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-avatar">@initials</div>
+                                <span class="review-name">@rv.NameSurname</span>
+                                <div class="review-stars">
+                                    @for (int s = 1; s <= 5; s++)
+                                    {
+                                        <i class="bi bi-star-fill @(s <= rv.Score ? "star-on" : "star-off")"></i>
+                                    }
+                                </div>
+                            </div>
+                            <p class="review-text">@rv.Detail</p>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Hızlı Erişim -->
+        <div class="dash-card">
+            <div class="dash-card-body">
+                <div class="section-title">
+                    <i class="bi bi-lightning-fill"></i> Hızlı Erişim
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <a href="/AdminTour/CreateTour" class="quick-link">
+                        <div class="quick-link-icon si-blue"><i class="bi bi-plus-circle-fill"></i></div>
+                        <span>Yeni Tur Ekle</span>
+                        <i class="bi bi-chevron-right ms-auto" style="color:var(--text-muted); font-size:12px;"></i>
+                    </a>
+                    <a href="/AdminTourPlan/Create" class="quick-link">
+                        <div class="quick-link-icon si-green"><i class="bi bi-calendar3"></i></div>
+                        <span>Tur Planı Ekle</span>
+                        <i class="bi bi-chevron-right ms-auto" style="color:var(--text-muted); font-size:12px;"></i>
+                    </a>
+                    <a href="/AdminReservation/ReservationList" class="quick-link">
+                        <div class="quick-link-icon si-yellow"><i class="bi bi-calendar2-check-fill"></i></div>
+                        <span>Rezervasyonları Gör</span>
+                        <i class="bi bi-chevron-right ms-auto" style="color:var(--text-muted); font-size:12px;"></i>
+                    </a>
+                    <a href="/AdminComment/CommentList" class="quick-link">
+                        <div class="quick-link-icon si-purple"><i class="bi bi-chat-dots-fill"></i></div>
+                        <span>Yorumları Yönet</span>
+                        <i class="bi bi-chevron-right ms-auto" style="color:var(--text-muted); font-size:12px;"></i>
+                    </a>
+                    <a href="/AdminGallery/GalleryList" class="quick-link">
+                        <div class="quick-link-icon si-teal"><i class="bi bi-collection-fill"></i></div>
+                        <span>Galeriyi Yönet</span>
+                        <i class="bi bi-chevron-right ms-auto" style="color:var(--text-muted); font-size:12px;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

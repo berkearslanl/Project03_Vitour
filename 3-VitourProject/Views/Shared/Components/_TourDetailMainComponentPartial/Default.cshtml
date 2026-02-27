@@ -1,0 +1,11 @@
+﻿@model GetTourByIdDto
+<div class="col-lg-8">
+    <div class="information-content-tour">
+            <div class="description-wrap mb-40">
+                <span class="description">@Model.Title</span>
+                <p class="des">
+                    @Html.Raw(Model.LongDescription)
+                </p>
+            </div>
+    </div>
+</div>

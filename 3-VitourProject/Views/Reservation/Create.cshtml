@@ -1,0 +1,308 @@
+﻿@using _3_VitourProject.Dtos.TourDtos
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Rezervasyon Yap";
+    var tours = ViewBag.Tours as List<ResultTourDto> ?? new List<ResultTourDto>();
+    string selectedTourId = ViewBag.SelectedTourId as string ?? "";
+}
+@if (TempData["Error"] != null)
+{
+    <div class="mb-5 p-4 rounded-xl border-2 border-red-300 bg-red-50 text-red-700 font-semibold text-sm flex items-center gap-3">
+        <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        @TempData["Error"]
+    </div>
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rezervasyon Yap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/vitour/app/css/app.css">
+</head>
+<body class="min-h-screen bg-slate-50 py-16 px-4">
+
+    <!-- Geri Butonu -->
+    <div class="max-w-5xl mx-auto mb-6">
+        <a href="javascript:history.back()"
+           class="inline-flex items-center gap-2 text-sm font-600 text-slate-500 hover:text-slate-800 transition-colors">
+            ← @T["Res_Back"]
+        </a>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+
+        <!-- ── Sol: Form ─────────────────────────────────────────── -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-slate-200 p-10">
+
+            <!-- Başlık -->
+            <span class="text-xs font-bold uppercase tracking-widest" style="color:#3a9c3f;">Vitour</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-1 mb-1">@T["Res_Title"]</h2>
+            <p class="text-slate-500 text-sm mb-8">@T["Res_FormDescription"]</p>
+
+            <form action="/Reservation/Create" method="post" id="reservationForm">
+
+                <!-- Tur Seçimi -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_SelectTour"] *</label>
+                    <select name="TourId" id="tourSelect" required
+                            class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm text-slate-800 bg-white outline-none focus:border-green-500 transition-colors">
+                        <option value="">— @T["Res_SelectTour"] —</option>
+                        @foreach (var t in tours)
+                        {
+                            <option value="@t.TourId"
+                                    data-price="@t.Price"
+                                    selected="@(t.TourId == selectedTourId)">
+                                @t.Title — $@t.Price
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Ad Soyad & Telefon -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_NameSurname"] *</label>
+                        <input type="text" name="NameSurname" placeholder="@T["Res_NamePlaceholder"]" required
+                               class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm outline-none focus:border-green-500 transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_Phone"] *</label>
+                        <input type="tel" name="Phone" placeholder="+90 5xx xxx xx xx" required
+                               class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm outline-none focus:border-green-500 transition-colors" />
+                    </div>
+                </div>
+
+                <!-- E-posta -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_Phone"] *</label>
+                    <input type="email" name="Email" placeholder="ornek@email.com" required
+                           class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm outline-none focus:border-green-500 transition-colors" />
+                </div>
+
+                <!-- Şehir & Ülke -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_City"] *</label>
+                        <input type="text" name="City" placeholder="İstanbul" required
+                               class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm outline-none focus:border-green-500 transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_Country"] *</label>
+                        <input type="text" name="Country" placeholder="Türkiye" required
+                               class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-sm outline-none focus:border-green-500 transition-colors" />
+                    </div>
+                </div>
+
+                <!-- Kişi Sayısı -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">@T["Res_PersonCount"] *</label>
+                    <div class="inline-flex items-center border-2 border-slate-200 rounded-xl overflow-hidden">
+                        <button type="button" onclick="changeCount(-1)"
+                                class="w-12 h-12 text-xl font-bold bg-slate-50 hover:bg-green-50 text-green-600 transition-colors border-r border-slate-200">
+                            −
+                        </button>
+                        <input type="number" name="PersonCount" id="personCount"
+                               value="1" min="1" max="20" readonly
+                               class="w-16 h-12 text-center font-bold text-slate-900 text-base outline-none border-none bg-white" />
+                        <button type="button" onclick="changeCount(1)"
+                                class="w-12 h-12 text-xl font-bold bg-slate-50 hover:bg-green-50 text-green-600 transition-colors border-l border-slate-200">
+                            +
+                        </button>
+                    </div>
+                    <div id="capacityInfo" class="mt-2 text-sm hidden">
+                        <span id="capacityText"></span>
+                    </div>
+                </div>
+
+                <input type="hidden" name="TotalPrice" id="totalPriceInput" value="0" />
+
+                <!-- Fiyat Özeti -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-5 mb-6">
+                    <div class="flex justify-between text-sm text-slate-500 py-1.5">
+                        <span>@T["Tour_PerPersonPrice"]</span>
+                        <span id="unitPrice" class="font-medium text-slate-700">$0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-slate-500 py-1.5">
+                        <span>@T["Res_PersonCount"]</span>
+                        <span id="personDisplay" class="font-medium text-slate-700">1</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-slate-900 pt-3 mt-2 border-t border-slate-200">
+                        <span>@T["Res_Total"]</span>
+                        <span id="totalPrice">$0</span>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                        class="w-full py-4 rounded-xl text-white font-bold text-base flex items-center justify-center gap-2 transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
+                        style="background:#3a9c3f;">
+                    @T["Res_Submit"] →
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ── Sağ: Bilgi Kartları ───────────────────────────────── -->
+        <div class="flex flex-col gap-4">
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"
+                     style="background:#e8f5e9; color:#3a9c3f;">
+                    <i class="icon-customer-service-1"></i>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-slate-900 mb-1">@T["Res_Support247"]</h5>
+                    <p class="text-xs text-slate-500">@T["Info_SupportDesc"]</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"
+                     style="background:#e8f5e9; color:#3a9c3f;">
+                    <i class="icon-insurance-1"></i>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-slate-900 mb-1">@T["Res_FreeCancel"]</h5>
+                    <p class="text-xs text-slate-500">@T["Info_FreeCancelDesc"]</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"
+                     style="background:#e8f5e9; color:#3a9c3f;">
+                    <i class="icon-price-tag-1-1"></i>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-slate-900 mb-1">@T["Res_BestPrice"]</h5>
+                    <p class="text-xs text-slate-500">@T["Info_BestPriceDesc"]</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"
+                     style="background:#e8f5e9; color:#3a9c3f;">
+                    <i class="icon-Vector-6"></i>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-slate-900 mb-1">@T["Res_SecurePayment"]</h5>
+                    <p class="text-xs text-slate-500">@T["Info_SecurePaymentDesc"]</p>
+                </div>
+            </div>
+
+            <!-- Seçili Tur Önizleme -->
+            <div id="tourPreview" class="hidden rounded-2xl border-2 p-5" style="background:#e8f5e9; border-color:#3a9c3f;">
+                <span class="block text-xs font-bold uppercase tracking-widest mb-2" style="color:#3a9c3f;">@T["Tour_Selected"]</span>
+                <p id="previewTourName" class="font-bold text-slate-900 text-sm"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+               const tourSelect    = document.getElementById('tourSelect');
+        const personInput   = document.getElementById('personCount');
+        const totalInput    = document.getElementById('totalPriceInput');
+        const unitPriceEl   = document.getElementById('unitPrice');
+        const personDispEl  = document.getElementById('personDisplay');
+        const totalPriceEl  = document.getElementById('totalPrice');
+        const tourPreview   = document.getElementById('tourPreview');
+        const previewName   = document.getElementById('previewTourName');
+        const submitBtn     = document.querySelector('button[type=submit]');
+
+        let currentRemaining = 999;
+        let currentPrice     = 0;
+
+        async function fetchTourInfo(tourId) {
+            if (!tourId) {
+                currentRemaining = 999;
+                document.getElementById('capacityInfo')?.classList.add('hidden');
+                return;
+            }
+            try {
+                const res  = await fetch('/Reservation/GetTourPrice?tourId=' + tourId);
+                const data = await res.json();
+                currentRemaining = data.remaining ?? 999;
+                currentPrice     = data.price ?? 0;
+                updateCapacityUI(data.remaining, data.capacity);
+                updatePrice();
+            } catch(e) {
+                console.error('fetchTourInfo error:', e);
+            }
+        }
+
+        function updateCapacityUI(remaining, capacity) {
+            const info = document.getElementById('capacityInfo');
+            const text = document.getElementById('capacityText');
+            if (!info || !text) return;
+
+            info.classList.remove('hidden');
+
+            if (remaining <= 0) {
+                text.innerHTML = `<span style="color:#dc2626; font-weight:600;">⚠️ @T["Tour_Limit_Full"]</span>`;
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.5';
+                submitBtn.style.cursor  = 'not-allowed';
+            } else if (remaining <= 5) {
+                text.innerHTML = `<span style="color:#ea580c; font-weight:600;">⚡ @T["Last"] ${remaining} @T["Person_Out"]!</span>`;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor  = 'pointer';
+            } else {
+                text.innerHTML = `<span style="color:#16a34a; font-weight:600;">✓ ${remaining} @T["Tour_AvailableSeat"]</span>`;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor  = 'pointer';
+            }
+        }
+
+        function updatePrice() {
+            const selectedOpt = tourSelect.options[tourSelect.selectedIndex];
+            const price       = parseFloat(selectedOpt?.dataset?.price || 0);
+            const count       = parseInt(personInput.value || 1);
+            const total       = price * count;
+
+            unitPriceEl.textContent  = '$' + price.toLocaleString();
+            personDispEl.textContent = count;
+            totalPriceEl.textContent = '$' + total.toLocaleString();
+            totalInput.value         = total;
+
+            if (price > 0) {
+                tourPreview.classList.remove('hidden');
+                previewName.textContent = selectedOpt.text.split('—')[0].trim();
+            } else {
+                tourPreview.classList.add('hidden');
+            }
+        }
+
+        function changeCount(delta) {
+            let val = parseInt(personInput.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 20) val = 20;
+            if (currentRemaining > 0 && val > currentRemaining) {
+                val = currentRemaining;
+            }
+            personInput.value = val;
+            updatePrice();
+        }
+
+        // Tur değişince
+        tourSelect.addEventListener('change', () => {
+            fetchTourInfo(tourSelect.value);
+        });
+
+        // Sayfa açılışında seçili tur varsa çek
+        if (tourSelect.value) {
+            fetchTourInfo(tourSelect.value);
+        } else {
+            updatePrice();
+        }
+    </script>
+
+</body>
+</html>

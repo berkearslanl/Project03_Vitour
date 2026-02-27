@@ -1,0 +1,32 @@
+﻿@model GetTourByIdDto
+<div class="row mb-50">
+    <div class="col-lg-12">
+        <div class="inner-heading-wrap flex-two">
+            <div class="inner-heading">
+                <span class="feature">@Model.Badge</span>
+                <h2 class="title">@Model.Title</h2>
+                <ul class="flex-three list-wrap-heading">
+                    <li class="flex-three">
+                        <i class="icon-time-left"></i>
+                        <span>@Model.DayCount @T["Tour_Days"]</span>
+                    </li>
+                    <li class="flex-three">
+                        <i class="icon-user"></i>
+                        <span>@T["Tour_ParticipantCount"]: @Model.Capacity</span>
+                    </li>
+
+
+                </ul>
+
+            </div>
+            <div class="inner-price">
+                @await Component.InvokeAsync("_TourDetailCommentCountComponentPartial", new { id = Model.TourId })
+                <p class="price-sale text-main">
+                    $@Model.Price <span class="price" style="text-decoration:line-through">$@(Model.Price + Model.Price * 20 / 100)</span>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</div>

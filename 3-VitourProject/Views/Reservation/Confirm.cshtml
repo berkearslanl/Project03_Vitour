@@ -1,0 +1,64 @@
+﻿
+@{
+    Layout = null;
+    ViewData["Title"] = "Rezervasyon Onayı";
+    string code = ViewBag.ReservationCode as string ?? "—";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@T["Tour_Book_Confirm"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-16">
+
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-200 p-12 text-center">
+
+        <!-- Onay İkonu -->
+        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+             style="background: linear-gradient(135deg, #3a9c3f, #2d7a32); box-shadow: 0 6px 20px rgba(58,156,63,.35);">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="3"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <!-- Başlık -->
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">@T["Res_Confirmed"]</h2>
+        <p class="text-slate-500 text-base leading-relaxed mb-8">
+            @T["Reservation_Confirmed_Message"]
+            <br />
+            @T["Reservation_Confirmed_Messagee"]
+        </p>
+
+        <!-- Rezervasyon Kodu -->
+        <div class="bg-green-50 border-2 border-dashed border-green-500 rounded-2xl px-6 py-5 mb-4">
+            <span class="block text-xs font-bold uppercase tracking-widest text-green-600 mb-2">
+                @T["Res_Code"]
+            </span>
+            <span class="text-3xl font-extrabold text-slate-900 tracking-widest">@code</span>
+        </div>
+
+        <p class="text-slate-400 text-sm mb-8">
+            Bu kodu saklayınız. Rezervasyon durumunuzu sorgulamak için kullanabilirsiniz.
+        </p>
+
+        <!-- Aksiyonlar -->
+        <div class="flex gap-3 justify-content flex-wrap justify-center">
+            <a href="/"
+               class="px-7 py-3 rounded-xl font-bold text-sm text-white transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
+               style="background:#3a9c3f;">
+                @T["Go_Nav_Home"]
+            </a>
+            <a href="/Tour/TourList"
+               class="px-7 py-3 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 transition-all duration-200">
+                @T["Check_Other_Tour"]
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

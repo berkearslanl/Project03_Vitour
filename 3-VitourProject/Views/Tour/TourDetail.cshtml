@@ -1,0 +1,195 @@
+﻿
+@model GetTourByIdDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+
+@await Component.InvokeAsync("_TourHeadComponentPartial")
+
+<body class="body header-fixed ">
+
+    <div class="preload preload-container">
+        <svg class="pl" width="240" height="240" viewBox="0 0 240 240">
+            <circle class="pl__ring pl__ring--a" cx="120" cy="120" r="105" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 660" stroke-dashoffset="-330" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--b" cx="120" cy="120" r="35" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 220" stroke-dashoffset="-110" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--c" cx="85" cy="120" r="70" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 440" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--d" cx="155" cy="120" r="70" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 440" stroke-linecap="round"></circle>
+        </svg>
+    </div>
+
+    <!-- /preload -->
+
+    <div id="wrapper">
+        <div id="pagee" class="clearfix">
+            @await Component.InvokeAsync("_TourHeaderComponentPartial")
+            <main id="main">
+                @*breadcrumb*@
+                <section>
+                    <div class="tf-container full">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <img src="https://themesflat.co/html/vitour/assets/images/page/breakcrumb2.jpg" alt="image">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tour-single">
+                    <div class="tf-container">
+                        @*kategoriler*@
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <ul class="nav justify-content-between tab-tour-single" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="pills-information-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-information" type="button" role="tab"
+                                                aria-controls="pills-information" aria-selected="true">
+                                            <i class="icon-Vector-51"></i> @T["Tour_Info"]
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-tour-planing-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-tour-planing" type="button" role="tab"
+                                                aria-controls="pills-tour-planing" aria-selected="false">
+                                            <i class="icon-destination-2-1"></i> @T["Tour_Plan"]
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-location-share-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-location-share" type="button" role="tab"
+                                                aria-controls="pills-location-share" aria-selected="false">
+                                            <i class="icon-map-1"></i> @T["Tour_Location"]
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-reviews-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-reviews" type="button" role="tab"
+                                                aria-controls="pills-reviews" aria-selected="false">
+                                            <i class="icon-favourite-1"></i> @T["Tour_Comments"]
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-shot-gallery-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-shot-gallery" type="button" role="tab"
+                                                aria-controls="pills-shot-gallery" aria-selected="false">
+                                            <i class="icon-image-gallery-1"></i> @T["Footer_Gallery"]
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row pd-main">
+                            <div class="col-lg-12">
+                                <div class="tab-content" id="pills-tabContent">
+                                    @*info*@
+                                    <div class="tab-pane fade show active" id="pills-information" role="tabpanel"
+                                         aria-labelledby="pills-information-tab" tabindex="0">
+                                        @*tur hakkında bilgiler*@
+                                        @await Component.InvokeAsync("_TourDetailAboutTourComponentPartial", new { id = Model.TourId })
+                                        @*kısa galeri*@
+                                        @await Component.InvokeAsync("_TourDetailSmallGalleryComponentPartial", new { id = Model.TourId })
+                                        <div class="row">
+                                            @*tur detay açıklama*@
+                                            @await Component.InvokeAsync("_TourDetailMainComponentPartial",new{id=Model.TourId})
+                                            <div class="col-lg-4">
+                                                <div class="side-bar-right">
+                                                    @*Güvenilir hizmet*@
+                                                    <div class="sidebar-widget">
+                                                        <h6 class="block-heading">@T["Feature_SecureReservation"]</h6>
+                                                        <ul class="category-confidence">
+                                                            <li class="flex-three">
+                                                                <i class="icon-customer-service-1"></i>
+                                                                <span>@T["Feature_Support247"]</span>
+                                                            </li>
+                                                            <li class="flex-three">
+                                                                <i class="icon-Vector-6"></i>
+                                                                <span>@T["Feature_SelectedTours"]</span>
+                                                            </li>
+                                                            <li class="flex-three">
+                                                                <i class="icon-insurance-1"></i>
+                                                                <span>@T["Feature_FreeInsurance"]</span>
+                                                            </li>
+                                                            <li class="flex-three">
+                                                                <i class="icon-price-tag-1-1"></i>
+                                                                <span>@T["Feature_BestPrice"]</span>
+                                                            </li>
+                                                        </ul>
+                                                        <a href="/Reservation/Create?tourId=@Model.TourId"
+                                                           style="display:block; text-align:center; margin-top:16px; width:100%;
+          background-color:#3a9c3f !important; border-color:#3a9c3f !important;
+          color:#fff !important; padding:12px 20px; border-radius:8px;
+          font-weight:600; font-size:14px; text-decoration:none;">
+                                                            @T["Res_Title"]
+                                                        </a>
+                                                    </div>
+                                                    @*son bloglar*@
+                                                    @await Component.InvokeAsync("_TourDetailLast3TourComponentPartial")
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    @*tur planı*@
+                                    @await Component.InvokeAsync("_TourDetailPlanComponentPartial", new { id = Model.TourId })
+                                    
+                                    @*konum resmi*@
+                                    @await Component.InvokeAsync("_TourDetailLocationImageComponentPartial", new { id = Model.TourId })
+                                    
+                                    @*yorumlar*@
+                                    @await Component.InvokeAsync("_TourDetailCommentListComponentPartial", new { id = Model.TourId })
+                                    @*galeri*@
+                                    @await Component.InvokeAsync("_TourDetailMainGalleryComponentPartial", new { id = Model.TourId })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <section class="mb--93">
+                    <div class="tf-container">
+                        <div class="callt-to-action flex-two z-index3 relative">
+                            <div class="callt-to-action-content flex-three">
+                                <div class="image">
+                                    <img src="/vitour/assets/images/page/ready.png" alt="Image">
+                                </div>
+                                <div class="content">
+                                    <h2 class="title-call">@T["Home_JoinAdventure"]</h2>
+                                    <p class="des">@T["Home_ReserveNow"]</p>
+                                </div>
+                            </div>
+                            <img src="/vitour/assets/images/page/vector4.png" alt="" class="shape-ab">
+                            <div class="callt-to-action-button">
+                                <a href="#" class="get-call">@T["Home_StartNow"]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+            @await Component.InvokeAsync("_TourFooterComponentPartial")
+        </div>
+    </div>
+
+    <a id="scroll-top" class="button-go"></a>
+    <script src="/vitour/app/js/jquery.min.js"></script>
+    <script src="/vitour/app/js/jquery.nice-select.min.js"></script>
+    <script src="/vitour/app/js/bootstrap.min.js"></script>
+    <script src="/vitour/app/js/swiper-bundle.min.js"></script>
+    <script src="/vitour/app/js/swiper.js"></script>
+    <script src="/vitour/app/js/plugin.js"></script>
+    <script src="/vitour/app/js/jquery.fancybox.js"></script>
+    <script src="/vitour/app/js/map.min.js"></script>
+    <script src="/vitour/app/js/map.js"></script>
+    <script src="/vitour/app/js/shortcodes.js"></script>
+    <script src="/vitour/app/js/main.js"></script>
+
+</body>
+
+</html>

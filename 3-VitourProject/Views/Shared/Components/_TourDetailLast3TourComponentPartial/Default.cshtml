@@ -1,0 +1,26 @@
+﻿@model List<ResultTourDto>
+<div class="sidebar-widget">
+    <h4 class="block-heading">@T["Tour_LastTours"]</h4>
+    <div class="recent-post-list">
+        @foreach (var x in Model)
+        {
+            <div class="list-recent flex-three">
+                <a href="/Tour/TourDetail/@x.TourId" class="recent-image">
+                    <img src="@x.CoverImageUrl"
+                         alt="Image">
+                </a>
+                <div class="recent-info">
+                    <div class="start">
+                        @x.Badge
+                    </div>
+                    <h4 class="title">
+                        <a href="blog-details.html">
+                            @x.Title
+                        </a>
+                    </h4>
+                    <p><span class="text-main">$@x.Price </span>  @T["Tour_StartingFrom"]</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

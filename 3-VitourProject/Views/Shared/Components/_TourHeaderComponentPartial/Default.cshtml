@@ -1,0 +1,168 @@
+﻿@using _3_VitourProject.Services.TranslationServices
+@using System.Globalization
+@inject TranslationService T
+
+<!-- Main Header -->
+<header class="main-header flex">
+    <div id="header">
+        <div class="header-top">
+            <div class="header-top-wrap flex-two">
+                <div class="header-top-right">
+                    <ul class="flex-three">
+                        <li class="flex-three">
+                            <i class="icon-day"></i>
+                            <span>@DateTime.Now.ToShortDateString()</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-mail"></i>
+                            <span>support@example.com</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-phone"></i>
+                            <span>+90 500 400 30 20</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="header-top-left flex-two">
+                    <a href="/Reservation/Create/" class="booking">
+                        <i class="icon-19"></i>
+                        <span>@T["Tour_Book"]</span>
+                    </a>
+                    <div class="follow-social flex-two">
+                        <span>@T["Nav_FollowUs"] :</span>
+                        <ul class="flex-two">
+                            <li><a href="#"><i class="icon-icon-2"></i></a></li>
+                            <li><a href="#"><i class="icon-icon_03"></i></a></li>
+                            <li><a href="#"><i class="icon-x"></i></a></li>
+                            <li><a href="#"><i class="icon-icon"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-lower">
+            <div class="tf-container full">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="inner-container flex justify-space align-center">
+                            <div class="mobile-nav-toggler mobie-mt mobile-button">
+                                <i class="icon-Vector3"></i>
+                            </div>
+                            <div class="logo-box">
+                                <div class="logo">
+                                    <a href="index.html">
+                                        <img src="/vitour/assets/images/logo.png" alt="Logo">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="nav-outer flex align-center">
+                                <nav class="main-menu show navbar-expand-md">
+                                    <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
+                                        <ul class="navigation clearfix">
+                                            <li><a href="#">@T["Nav_Home"]</a></li>
+                                            <li><a href="#">@T["Nav_CultureTours"]</a></li>
+                                            <li><a href="#">@T["Nav_VisaFreeTours"]</a></li>
+                                            <li><a href="#">@T["Nav_CyprusTours"]</a></li>
+                                            <li><a href="#">@T["Nav_Guides"]</a></li>
+                                            <li><a href="#">@T["Nav_WriteUs"]</a></li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                            <div class="header-account flex align-center">
+                                @{
+                                    var currentCulture = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+                                    var currentLabel = currentCulture switch
+                                    {
+                                        "tr" => "Türkçe",
+                                        "fr" => "Français",
+                                        _ => "English"
+                                    };
+                                }
+                                <div class="language">
+                                    <div class="nice-select" tabindex="0">
+                                        <img src="/vitour/assets/images/page/language.svg" alt="">
+                                        <span class="current">@currentLabel</span>
+                                        <ul class="list">
+                                            <li data-value="tr" class="option @(currentCulture == "tr" ? "selected" : "")">
+                                                <img src="/vitour/assets/images/page/language.svg" alt=""> Türkçe
+                                            </li>
+                                            <li data-value="en" class="option @(currentCulture == "en" ? "selected" : "")">
+                                                <img src="/vitour/assets/images/page/language.svg" alt=""> English
+                                            </li>
+                                            <li data-value="fr" class="option @(currentCulture == "fr" ? "selected" : "")">
+                                                <img src="/vitour/assets/images/page/language.svg" alt=""> Français
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="search-mobie relative">
+                                    <div class="dropdown">
+                                        <a type="button" class="show-search" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="icon-Vector5"></i>
+                                        </a>
+                                        <ul class="dropdown-menu top-search">
+                                            <form action="/" id="search-bar-widget">
+                                                <input type="text" placeholder="@T["Search_SearchTour"]">
+                                                <button type="button"><i class="icon-search-2"></i></button>
+                                            </form>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="register">
+                                    <ul class="flex align-center">
+                                        <li>
+                                            <a href="/AdminTour/TourList/">
+                                                <i class="icon-user-1-1"></i>
+                                                <span>@T["Nav_Login"]</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <img src="./assets/images/page/fl1.png" alt="" class="fly-ab">
+        </div>
+    </div>
+
+    <a href="#" class="header-sidebar flex-three" data-bs-toggle="offcanvas"
+       data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+        <i class="icon-Bars"></i>
+    </a>
+
+    <div class="close-btn"><span class="icon flaticon-cancel-1"></span></div>
+    <div class="mobile-menu">
+        <div class="menu-backdrop"></div>
+        <nav class="menu-box">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="/vitour/assets/images/logo2.png" alt="">
+                </a>
+            </div>
+            <div class="bottom-canvas">
+                <div class="menu-outer"></div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.language .option').forEach(function (option) {
+            option.addEventListener('click', function () {
+                var culture = this.dataset.value;
+                if (!culture) return;
+                var cookieValue = encodeURIComponent('c=' + culture + '|uic=' + culture);
+                var expires = new Date();
+                expires.setFullYear(expires.getFullYear() + 1);
+                document.cookie = '.AspNetCore.Culture=' + cookieValue
+                    + ';expires=' + expires.toUTCString()
+                    + ';path=/;SameSite=Lax';
+                location.reload();
+            });
+        });
+    });
+</script>

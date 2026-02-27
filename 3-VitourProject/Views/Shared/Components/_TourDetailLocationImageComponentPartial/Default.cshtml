@@ -1,0 +1,78 @@
+﻿@using _3_VitourProject.Services.TranslationServices
+@inject TranslationService T
+@model GetTourByIdDto
+<style>
+    .tour-map-wrapper {
+        width: 100%;
+        max-width: 850px;
+        overflow: hidden;
+    }
+
+    .custom-map-img {
+        width: 100%;
+        height: 450px;
+        object-fit: fill;
+        display: block;
+        border: 1px solid #eee;
+    }
+
+    .map-list {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #15803d;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .custom-map-img {
+            height: 300px;
+        }
+    }
+</style>
+<div class="tab-pane fade" id="pills-location-share" role="tabpanel"
+     aria-labelledby="pills-location-share-tab" tabindex="0">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="localtion-content-tour">
+                <div class="tour-map-wrapper mb-30">
+                    <img src="@Model.LocationImageUrl" alt="Tour Map" class="img-fluid rounded-3 custom-map-img" />
+                </div>
+                <div class="flex-three map-list mb-50">
+                    <i class="icon-18"></i>
+                    <p class="mb-0">@Model.Title</p>
+                </div>
+                <h3 class="title-location mb-15">@Model.LocationTitle</h3>
+                <p class="des mb-22">
+                    @Html.Raw(Model.LocationDescription)
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="side-bar-right">
+                <div class="sidebar-widget">
+                    <h6 class="block-heading">@T["Feature_SecureReservation"]</h6>
+                    <ul class="category-confidence">
+                        <li class="flex-three">
+                            <i class="icon-customer-service-1"></i>
+                            <span>@T["Feature_Support247"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-Vector-6"></i>
+                            <span>@T["Feature_SelectedTours"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-insurance-1"></i>
+                            <span>@T["Feature_FreeInsurance"]</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-price-tag-1-1"></i>
+                            <span>@T["Feature_BestPrice"]</span>
+                        </li>
+                    </ul>
+                </div>
+                @await Component.InvokeAsync("_TourDetailLast3TourComponentPartial")
+            </div>
+        </div>
+    </div>
+</div>

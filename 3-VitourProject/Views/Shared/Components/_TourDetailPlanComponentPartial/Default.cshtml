@@ -1,0 +1,101 @@
+﻿@using _3_VitourProject.Services.TranslationServices
+@inject TranslationService T
+@{
+    var tourPlans = ViewBag.TourPlans as List<ResultTourPlanDto> ?? new List<ResultTourPlanDto>();
+}
+<div class="tab-pane fade" id="pills-tour-planing" role="tabpanel"
+     aria-labelledby="pills-tour-planing-tab" tabindex="0">
+    <style>
+        .tour-plan-section {
+            padding: 40px 0;
+        }
+
+        .tour-plan-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 32px;
+        }
+
+        .tour-plan-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .tour-plan-item:last-child {
+                border-bottom: none;
+                margin-bottom: 0;
+                padding-bottom: 0;
+            }
+
+        .day-badge-box {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            background: #3a9c3f;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(58,156,63,.30);
+        }
+
+        .tour-plan-content {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+            .tour-plan-content h5 {
+                font-size: 17px;
+                font-weight: 700;
+                color: #1a1a2e;
+                margin-bottom: 10px;
+            }
+
+            .tour-plan-content p {
+                font-size: 14px;
+                color: #64748b;
+                line-height: 1.75;
+                margin: 0;
+            }
+
+        .empty-plan {
+            text-align: center;
+            padding: 48px 24px;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+    </style>
+    @if (tourPlans.Any())
+    {
+        <div class="tour-plan-section">
+            <h3 class="tour-plan-title">@T["Tour_Plan"] :</h3>
+            @foreach (var plan in tourPlans)
+            {
+                <div class="tour-plan-item">
+                    <div class="day-badge-box">
+                        @plan.DayNumber.ToString("D2")
+                    </div>
+                    <div class="tour-plan-content">
+                        <h5>@T["Tour_Days"] @plan.DayNumber: @plan.DayTitle</h5>
+                        <p>@plan.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-plan">
+            <i style="font-size:36px; display:block; margin-bottom:10px;">🗺️</i>
+            @T["Tour_NoPlan"]
+        </div>
+    }
+</div>

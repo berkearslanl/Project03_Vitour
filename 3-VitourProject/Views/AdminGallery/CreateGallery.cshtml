@@ -1,0 +1,800 @@
+﻿@model CreateGalleryDto
+@{
+    ViewData["Title"] = "CreateGallery";
+    Layout = "~/Views/Shared/_TourLayout.cshtml";
+}
+
+
+
+
+@section Styles {
+    <style>
+        /* ─── Page Header ───────────────────────────────────── */
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .page-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .page-title {
+            margin: 0;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, box-shadow .15s, transform .12s;
+            box-shadow: var(--shadow-sm);
+        }
+
+            .btn-back:hover {
+                background: #f8fafc;
+                box-shadow: var(--shadow-md);
+                transform: translateY(-1px);
+                color: var(--text-main);
+            }
+
+        /* ─── Layout Grid ────────────────────────────────────── */
+        .create-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @@media (max-width: 900px) {
+            .create-grid
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        }
+
+        /* ─── Form Card ──────────────────────────────────────── */
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+        }
+
+        .form-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .fci-blue {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .fci-purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .form-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .form-card-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 2px 0 0;
+        }
+
+        .form-card-body {
+            padding: 24px;
+        }
+
+        /* ─── Form Fields ────────────────────────────────────── */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group:last-child {
+                margin-bottom: 0;
+            }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+            .form-label i {
+                font-size: 13px;
+                color: var(--accent);
+            }
+
+            .form-label .required-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #ef4444;
+                display: inline-block;
+                margin-left: 2px;
+            }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13.5px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+            box-sizing: border-box;
+        }
+
+            .form-control-custom:focus {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px rgba(45,156,219,.14);
+            }
+
+            .form-control-custom.is-invalid {
+                border-color: #ef4444;
+                box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+            }
+
+            .form-control-custom.select-styled {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2364748b'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 14px center;
+                padding-right: 38px;
+                cursor: pointer;
+            }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .form-hint i {
+                font-size: 11px;
+            }
+
+        .field-error {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ─── Tour Select Card ───────────────────────────────── */
+        .tour-select-wrapper {
+            position: relative;
+        }
+
+        .selected-tour-preview {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .selected-tour-preview.visible {
+                display: flex;
+            }
+
+        .selected-tour-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            flex-shrink: 0;
+        }
+
+        .selected-tour-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0369a1;
+        }
+
+        /* ─── URL Input with Preview Button ─────────────────── */
+        .url-input-wrapper {
+            position: relative;
+        }
+
+            .url-input-wrapper input {
+                padding-right: 48px;
+            }
+
+        .btn-url-preview {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+            .btn-url-preview:hover {
+                background: var(--accent-dk);
+            }
+
+        /* ─── Preview Card (right column) ───────────────────── */
+        .preview-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: sticky;
+            top: 24px;
+        }
+
+        .preview-card-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+        }
+
+        .preview-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .preview-card-body {
+            padding: 20px;
+        }
+
+        /* ─── Image Preview Area ─────────────────────────────── */
+        .img-preview-box {
+            width: 100%;
+            aspect-ratio: 16/10;
+            border-radius: 12px;
+            border: 2px dashed var(--border);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            position: relative;
+            transition: border-color .2s;
+        }
+
+            .img-preview-box.has-image {
+                border: 2px solid var(--border);
+            }
+
+        .img-preview-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+        }
+
+            .img-preview-empty i {
+                font-size: 40px;
+            }
+
+            .img-preview-empty span {
+                font-size: 13px;
+                font-weight: 500;
+            }
+
+        #previewImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .preview-meta {
+            margin-top: 16px;
+        }
+
+        .preview-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+
+            .preview-meta-row:last-child {
+                border-bottom: none;
+            }
+
+        .preview-meta-key {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .preview-meta-val {
+            color: var(--navy);
+            font-weight: 600;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .preview-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .pb-waiting {
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+
+        .pb-ready {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pb-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ─── Submit Section ─────────────────────────────────── */
+        .submit-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, box-shadow .2s, transform .15s;
+            box-shadow: 0 2px 10px rgba(45,156,219,.35);
+        }
+
+            .btn-submit:hover {
+                background: var(--accent-dk);
+                box-shadow: 0 4px 18px rgba(45,156,219,.45);
+                transform: translateY(-1px);
+            }
+
+            .btn-submit:disabled {
+                opacity: .6;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, box-shadow .15s;
+        }
+
+            .btn-cancel:hover {
+                background: #f8fafc;
+                color: var(--text-main);
+            }
+
+        .char-count {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+    </style>
+}
+
+<!-- ═══ PAGE HEADER ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+    <div>
+        <p class="page-eyebrow">Galeri Yönetimi</p>
+        <h1 class="page-title">Yeni Görsel Ekle</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin" class="text-muted">Admin</a></li>
+                <li class="breadcrumb-item"><a href="/AdminGallery" class="text-muted">Galeri</a></li>
+                <li class="breadcrumb-item active text-muted">Yeni Görsel</li>
+            </ol>
+        </nav>
+    </div>
+    <a href="/AdminGallery/GalleryList" class="btn-back">
+        <i class="bi bi-arrow-left"></i>
+        Listeye Dön
+    </a>
+</div>
+
+<!-- ═══ FORM ══════════════════════════════════════════════════════════ -->
+<form asp-action="CreateGallery" asp-controller="AdminGallery" method="post" id="galleryForm">
+    @Html.AntiForgeryToken()
+
+    <div class="create-grid">
+
+        <!-- ── LEFT: Form Fields ───────────────────────────────────── -->
+        <div>
+
+            <!-- Tur Seçimi -->
+            <div class="form-card" style="margin-bottom: 20px;">
+                <div class="form-card-header">
+                    <div class="form-card-icon fci-purple">
+                        <i class="bi bi-map-fill"></i>
+                    </div>
+                    <div>
+                        <p class="form-card-title">Tur Seçimi</p>
+                        <p class="form-card-sub">Görselin hangi tura ait olduğunu seçin</p>
+                    </div>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="TourId">
+                            <i class="bi bi-map"></i>
+                            Tur
+                            <span class="required-dot" title="Zorunlu alan"></span>
+                        </label>
+                        <div class="tour-select-wrapper">
+                            <select asp-for="TourId"
+                                    asp-items="ViewBag.Tours"
+                                    class="form-control-custom select-styled"
+                                    id="TourId"
+                                    required>
+                                <option value="">— Tur Seçiniz —</option>
+                            </select>
+                            <div class="selected-tour-preview" id="selectedTourPreview">
+                                <div class="selected-tour-dot"></div>
+                                <span class="selected-tour-name" id="selectedTourName"></span>
+                            </div>
+                        </div>
+                        <span asp-validation-for="TourId" class="field-error">
+                        </span>
+                        <p class="form-hint">
+                            <i class="bi bi-info-circle"></i>
+                            Görsel, seçilen turun galerisinde görüntülenecektir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Görsel URL -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <div class="form-card-icon fci-blue">
+                        <i class="bi bi-image-fill"></i>
+                    </div>
+                    <div>
+                        <p class="form-card-title">Görsel Bilgisi</p>
+                        <p class="form-card-sub">Eklenecek görselin URL adresini girin</p>
+                    </div>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="ImageUrl">
+                            <i class="bi bi-link-45deg"></i>
+                            Görsel URL
+                            <span class="required-dot" title="Zorunlu alan"></span>
+                        </label>
+                        <div class="url-input-wrapper">
+                            <input asp-for="ImageUrl"
+                                   type="url"
+                                   id="ImageUrl"
+                                   class="form-control-custom"
+                                   placeholder="https://example.com/image.jpg"
+                                   autocomplete="off"
+                                   required />
+                            <button type="button"
+                                    class="btn-url-preview"
+                                    onclick="loadPreview()"
+                                    title="Önizlemeyi Güncelle">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="ImageUrl" class="field-error">
+                        </span>
+                        <p class="form-hint">
+                            <i class="bi bi-info-circle"></i>
+                            Geçerli bir görsel URL'si girin (.jpg, .png, .webp vb.). Sağdaki ↺ butonu ile önizlemeyi güncelleyebilirsiniz.
+                        </p>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="submit-section">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <i class="bi bi-cloud-upload-fill"></i>
+                            Görsel Ekle
+                        </button>
+                        <a href="/AdminGallery/GalleryList" class="btn-cancel">
+                            <i class="bi bi-x-lg"></i>
+                            İptal
+                        </a>
+                        <span class="char-count" id="urlCharCount">0 karakter</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── RIGHT: Live Preview Panel ──────────────────────────── -->
+        <div>
+            <div class="preview-card">
+                <div class="preview-card-header">
+                    <i class="bi bi-eye-fill" style="color:var(--accent); font-size:16px;"></i>
+                    <p class="preview-card-title">Canlı Önizleme</p>
+                </div>
+                <div class="preview-card-body">
+
+                    <!-- Image preview box -->
+                    <div class="img-preview-box" id="previewBox">
+                        <div class="img-preview-empty" id="previewEmpty">
+                            <i class="bi bi-image"></i>
+                            <span>URL girdikçe önizleme burada görünür</span>
+                        </div>
+                        <img id="previewImage" src="" alt="Önizleme" />
+                    </div>
+
+                    <!-- Meta info -->
+                    <div class="preview-meta">
+                        <div class="preview-meta-row">
+                            <span class="preview-meta-key">Durum</span>
+                            <span class="preview-badge pb-waiting" id="previewStatus">
+                                <i class="bi bi-hourglass"></i> Bekleniyor
+                            </span>
+                        </div>
+                        <div class="preview-meta-row">
+                            <span class="preview-meta-key">Seçilen Tur</span>
+                            <span class="preview-meta-val" id="metaTourName">—</span>
+                        </div>
+                        <div class="preview-meta-row">
+                            <span class="preview-meta-key">Görsel URL</span>
+                            <span class="preview-meta-val" id="metaUrl" title="">—</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Info note -->
+            <div style="margin-top:14px; padding:14px 16px; background:#fffbeb; border:1px solid #fde68a; border-radius:12px;">
+                <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <i class="bi bi-lightbulb-fill" style="color:#d97706; font-size:15px; margin-top:1px; flex-shrink:0;"></i>
+                    <div>
+                        <p style="font-size:13px; font-weight:700; color:#92400e; margin:0 0 4px;">İpucu</p>
+                        <p style="font-size:12.5px; color:#a16207; margin:0; line-height:1.6;">
+                            URL'yi girdikten sonra <kbd style="padding:1px 5px; border-radius:4px; background:#fff; border:1px solid #fde68a; font-size:11px;">↺</kbd> butonuna basarak
+                            veya URL alanından çıkarak canlı önizlemeyi görebilirsiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // ── Tour select → preview meta ─────────────────────────────────────
+        const tourSelect          = document.getElementById('TourId');
+        const selectedTourPreview = document.getElementById('selectedTourPreview');
+        const selectedTourName    = document.getElementById('selectedTourName');
+        const metaTourName        = document.getElementById('metaTourName');
+
+        tourSelect.addEventListener('change', function () {
+            const text = this.options[this.selectedIndex].text;
+            if (this.value && this.value !== '') {
+                selectedTourPreview.classList.add('visible');
+                selectedTourName.textContent = text;
+                metaTourName.textContent     = text;
+            } else {
+                selectedTourPreview.classList.remove('visible');
+                selectedTourName.textContent = '';
+                metaTourName.textContent     = '—';
+            }
+        });
+
+        // ── URL input → char count & auto-preview ─────────────────────────
+        const urlInput     = document.getElementById('ImageUrl');
+        const urlCharCount = document.getElementById('urlCharCount');
+
+        urlInput.addEventListener('input', function () {
+            urlCharCount.textContent = this.value.length + ' karakter';
+            updateMetaUrl(this.value);
+        });
+
+        urlInput.addEventListener('blur', function () {
+            if (this.value.trim()) loadPreview();
+        });
+
+        function updateMetaUrl(val) {
+            const el = document.getElementById('metaUrl');
+            if (val) {
+                el.textContent = val;
+                el.title       = val;
+            } else {
+                el.textContent = '—';
+                el.title       = '';
+            }
+        }
+
+        // ── Live image preview ─────────────────────────────────────────────
+        const previewBox    = document.getElementById('previewBox');
+        const previewImage  = document.getElementById('previewImage');
+        const previewEmpty  = document.getElementById('previewEmpty');
+        const previewStatus = document.getElementById('previewStatus');
+
+        function setStatus(state) {
+            previewStatus.className = 'preview-badge';
+            if (state === 'waiting') {
+                previewStatus.classList.add('pb-waiting');
+                previewStatus.innerHTML = '<i class="bi bi-hourglass"></i> Bekleniyor';
+            } else if (state === 'loading') {
+                previewStatus.classList.add('pb-waiting');
+                previewStatus.innerHTML = '<i class="bi bi-arrow-clockwise spin"></i> Yükleniyor…';
+            } else if (state === 'ready') {
+                previewStatus.classList.add('pb-ready');
+                previewStatus.innerHTML = '<i class="bi bi-check-circle-fill"></i> Hazır';
+            } else if (state === 'error') {
+                previewStatus.classList.add('pb-error');
+                previewStatus.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Yüklenemedi';
+            }
+        }
+
+        function loadPreview() {
+            const url = urlInput.value.trim();
+            if (!url) {
+                previewImage.style.display = 'none';
+                previewEmpty.style.display = 'flex';
+                previewBox.classList.remove('has-image');
+                setStatus('waiting');
+                return;
+            }
+
+            setStatus('loading');
+
+            const testImg = new Image();
+            testImg.onload = function () {
+                previewImage.src           = url;
+                previewImage.style.display = 'block';
+                previewEmpty.style.display = 'none';
+                previewBox.classList.add('has-image');
+                setStatus('ready');
+                urlInput.classList.remove('is-invalid');
+            };
+            testImg.onerror = function () {
+                previewImage.style.display = 'none';
+                previewEmpty.style.display = 'flex';
+                previewEmpty.innerHTML     = '<i class="bi bi-exclamation-triangle" style="font-size:38px;color:#fca5a5;"></i><span style="color:#f87171;">Görsel yüklenemedi</span>';
+                previewBox.classList.remove('has-image');
+                setStatus('error');
+                urlInput.classList.add('is-invalid');
+            };
+            testImg.src = url;
+        }
+
+        // ── Form submit guard ──────────────────────────────────────────────
+        document.getElementById('galleryForm').addEventListener('submit', function (e) {
+            const url    = urlInput.value.trim();
+            const tourId = tourSelect.value;
+            if (!url || !tourId) {
+                e.preventDefault();
+                if (!tourId) tourSelect.classList.add('is-invalid');
+                if (!url)    urlInput.classList.add('is-invalid');
+                return;
+            }
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>Kaydediliyor…';
+        });
+
+        // Spinning icon style for loading state
+        const style = document.createElement('style');
+        style.textContent = `
+            .spin { animation: spinAnim .7s linear infinite; display:inline-block; }
+            @@keyframes spinAnim { to { transform: rotate(360deg); } }
+        `;
+        document.head.appendChild(style);
+
+        // ── Init: trigger if model has values (edit/re-submit) ────────────
+        if (urlInput.value.trim())  { loadPreview(); urlCharCount.textContent = urlInput.value.length + ' karakter'; }
+        if (tourSelect.value)       { tourSelect.dispatchEvent(new Event('change')); }
+    </script>
+}
+
+

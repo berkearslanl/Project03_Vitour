@@ -1,0 +1,205 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = _3_VitourProject
+build_property.RootNamespace = _3_VitourProject
+build_property.ProjectDir = C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\3-VitourProject\3-VitourProject\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\berke\OneDrive\Masaüstü\ASP.NET Murat Yücedağ\3-VitourProject\3-VitourProject
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 6.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminComment/AddReview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Db21tZW50XEFkZFJldmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminComment/CommentList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Db21tZW50XENvbW1lbnRMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminDashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5EYXNoYm9hcmRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminGallery/CreateGallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5HYWxsZXJ5XENyZWF0ZUdhbGxlcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminGallery/GalleryList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5HYWxsZXJ5XEdhbGxlcnlMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminGallery/UpdateGallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5HYWxsZXJ5XFVwZGF0ZUdhbGxlcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5SZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminReservation/ReservationList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5SZXNlcnZhdGlvblxSZXNlcnZhdGlvbkxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminSettings/Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TZXR0aW5nc1xTZXR0aW5ncy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTourPlan/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyUGxhblxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTourPlan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyUGxhblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTourPlan/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyUGxhblxVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTour/CreateTour.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyXENyZWF0ZVRvdXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTour/TourList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyXFRvdXJMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/AdminTour/UpdateTour.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ub3VyXFVwZGF0ZVRvdXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Category/CreateCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcnlcQ3JlYXRlQ2F0ZWdvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Reservation/Confirm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YXRpb25cQ29uZmlybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Reservation/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YXRpb25cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_AllTourListComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX0FsbFRvdXJMaXN0Q29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourBreadCrumbComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJCcmVhZENydW1iQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailAboutTourComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxBYm91dFRvdXJDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailAddCommentComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxBZGRDb21tZW50Q29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailCommentCountComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxDb21tZW50Q291bnRDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailCommentListComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxDb21tZW50TGlzdENvbXBvbmVudFBhcnRpYWxcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailLast3TourComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxMYXN0M1RvdXJDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailLocationImageComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxMb2NhdGlvbkltYWdlQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailMainComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxNYWluQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailMainGalleryComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxNYWluR2FsbGVyeUNvbXBvbmVudFBhcnRpYWxcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailPlanComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxQbGFuQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourDetailSmallGalleryComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJEZXRhaWxTbWFsbEdhbGxlcnlDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourFooterComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJGb290ZXJDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourHeadComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJIZWFkQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourHeaderComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJIZWFkZXJDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourScriptsComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJTY3JpcHRzQ29tcG9uZW50UGFydGlhbFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Components/_TourWidgetSelectComponentPartial/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcX1RvdXJXaWRnZXRTZWxlY3RDb21wb25lbnRQYXJ0aWFsXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/_TourLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ub3VyTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Tour/CreateTour.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG91clxDcmVhdGVUb3VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Tour/TourDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG91clxUb3VyRGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Tour/TourList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG91clxUb3VyTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/berke/OneDrive/Masaüstü/ASP.NET Murat Yücedağ/3-VitourProject/3-VitourProject/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ssezg74wr0

@@ -1,0 +1,106 @@
+﻿
+@{
+    ViewData["Title"] = "Update";
+    Layout = "~/Views/Shared/_TourLayout.cshtml";
+}
+
+
+
+@model UpdateTourPlanDto
+@using _3_VitourProject.Dtos.TourDtos
+@{
+    ViewData["Title"] = "Planı Düzenle";
+    Layout = "~/Views/Shared/_TourLayout.cshtml";
+    var tours = ViewBag.Tours as List<ResultTourDto>;
+}
+
+@section Styles {
+<style>
+    .section-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+    .page-eyebrow { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--accent); margin-bottom:4px; }
+    .page-title { margin:0; }
+    .form-card { background:#fff; border-radius:16px; box-shadow:var(--shadow-md); border:1px solid var(--border); padding:32px; max-width:680px; }
+    .form-label-custom { font-size:13px; font-weight:600; color:var(--navy); margin-bottom:6px; display:block; }
+    .form-control-custom { width:100%; padding:11px 14px; border:1px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:13.5px; color:var(--text-main); outline:none; transition:border-color .15s,box-shadow .15s; background:#fff; }
+    .form-control-custom:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(45,156,219,.14); }
+    textarea.form-control-custom { resize:vertical; min-height:120px; }
+    .btn-submit { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; border:none; padding:12px 28px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s,transform .15s; }
+    .btn-submit:hover { background:var(--accent-dk); transform:translateY(-1px); }
+    .btn-cancel { display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:var(--text-main); border:none; padding:12px 22px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:background .15s; text-decoration:none; }
+    .btn-cancel:hover { background:#e2e8f0; color:var(--text-main); }
+    .day-preview { display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#1a7ab5); color:#fff; font-size:20px; font-weight:700; margin-bottom:16px; }
+    .edit-badge { display:inline-flex; align-items:center; gap:6px; background:#fef9c3; color:#854d0e; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:20px; }
+</style>
+}
+
+<div class="section-header">
+    <div>
+        <p class="page-eyebrow">Yönetim Paneli</p>
+        <h1 class="page-title">Planı Düzenle</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin" class="text-muted">Admin</a></li>
+                <li class="breadcrumb-item"><a href="/AdminTourPlan/Index" class="text-muted">Tur Planları</a></li>
+                <li class="breadcrumb-item active text-muted">Düzenle</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="form-card">
+    <span class="edit-badge"><i class="bi bi-pencil-fill"></i> Düzenleme Modu</span>
+    <div class="day-preview" id="dayPreview">@Model.DayNumber.ToString("D2")</div>
+
+    <form action="/AdminTourPlan/Update" method="post">
+        <input type="hidden" name="TourPlanId" value="@Model.TourPlanId" />
+
+        <div class="mb-4">
+            <label class="form-label-custom">Tur Seçin *</label>
+            <select name="TourId" class="form-control-custom" required>
+                <option value="">— Tur Seçin —</option>
+                @if (tours != null)
+                {
+                    @foreach (var t in tours)
+                    {
+                        <option value="@t.TourId" selected="@(t.TourId == Model.TourId)">@t.Title</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label-custom">Gün Numarası *</label>
+            <input type="number" name="DayNumber" id="dayNumberInput" class="form-control-custom"
+                   min="1" max="30" value="@Model.DayNumber" required />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label-custom">Gün Başlığı *</label>
+            <input type="text" name="DayTitle" class="form-control-custom"
+                   value="@Model.DayTitle" required />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label-custom">Açıklama *</label>
+            <textarea name="Description" class="form-control-custom" required>@Model.Description</textarea>
+        </div>
+
+        <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-check-lg"></i> Güncelle
+            </button>
+            <a href="/AdminTourPlan/Index?tourId=@Model.TourId" class="btn-cancel">
+                <i class="bi bi-x-lg"></i> İptal
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+    document.getElementById('dayNumberInput').addEventListener('input', function () {
+        const val = parseInt(this.value) || 1;
+        document.getElementById('dayPreview').textContent = String(val).padStart(2, '0');
+    });
+</script>
+}
