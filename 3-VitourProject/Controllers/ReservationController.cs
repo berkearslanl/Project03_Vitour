@@ -81,7 +81,7 @@ namespace _3_VitourProject.Controllers
 
             SmtpClient smtpClient = new SmtpClient();
             smtpClient.Connect("smtp.gmail.com", 587, false);
-            smtpClient.Authenticate("berkesude39@gmail.com", "ttym seem mhda yxxp");
+            smtpClient.Authenticate("berkesude39@gmail.com", "uygulama şifresi");
             smtpClient.Send(mimeMessage);
             smtpClient.Disconnect(true);
 
